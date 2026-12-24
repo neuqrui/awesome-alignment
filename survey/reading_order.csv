@@ -1,0 +1,195 @@
+paper_key,section,topic,source
+askell2021hhh,Foundations,Feedback and specifications,arXiv 2021
+ouyang2022instructgpt,Foundations,Feedback and specifications,NeurIPS 2022
+bai2022hhrlhf,Foundations,Feedback and specifications,arXiv 2022
+bai2022cai,Foundations,Feedback and specifications,arXiv 2022
+dai2024safe_rlhf,Foundations,Feedback and specifications,ICLR 2024
+wallace2024instruction_hierarchy,Foundations,Feedback and specifications,arXiv 2024
+qi2025shallow_alignment,Foundations,Feedback and specifications,ICLR 2025
+mazeika2024harmbench,Foundations,Feedback and specifications,arXiv 2024
+deepseek2025r1,Foundations,Feedback and specifications,arXiv 2025
+yuan2025completions,Foundations,Feedback and specifications,arXiv 2025
+li2026reflection_pretraining,Foundations,Pretraining and mid-training,arXiv 2026
+zhao2026safety_midtraining,Foundations,Pretraining and mid-training,arXiv 2026
+li2026msm,Foundations,Pretraining and mid-training,arXiv 2026
+guan2024deliberative,Model alignment,Training on reasoning traces,arXiv 2024
+jiang2025safechain,Model alignment,Training on reasoning traces,Findings of ACL 2025
+zhang2025realsafe_r1,Model alignment,Training on reasoning traces,arXiv 2025
+wang2025star1,Model alignment,Training on reasoning traces,AAAI 2026
+in2025r1act,Model alignment,Training on reasoning traces,arXiv 2025
+zhou2025safekey,Model alignment,Training on reasoning traces,arXiv 2025
+mao2025cog,Model alignment,Training on reasoning traces,Findings of ACL 2026
+thinksafe2026,Model alignment,Training on reasoning traces,arXiv 2026
+liu2026deshortcut,Model alignment,Training on reasoning traces,arXiv 2026
+in2026reasoning_structure,Model alignment,Training on reasoning traces,ACL 2026
+method052,Model alignment,Training on reasoning traces,Findings of ACL 2025
+method053,Model alignment,Training on reasoning traces,Findings of ACL 2025
+tomar2025unsafe,Model alignment,Training on reasoning traces,Findings of IJCNLP-AACL 2025
+method058,Model alignment,Training on reasoning traces,arXiv 2025
+method077,Model alignment,Training on reasoning traces,arXiv 2025
+xue2025lora,Model alignment,Training on reasoning traces,arXiv 2025
+method084,Model alignment,Training on reasoning traces,arXiv 2025
+method085,Model alignment,Training on reasoning traces,arXiv 2025
+method088,Model alignment,Training on reasoning traces,arXiv 2026
+wachi2024sacpo,Model alignment,Direct preference optimization,NeurIPS 2024
+zhang2025bfpo,Model alignment,Direct preference optimization,ICLR 2025
+kim2025safedpo,Model alignment,Direct preference optimization,ICLR 2026
+yun2026beyond_safe_answers,Model alignment,Direct preference optimization,EMNLP 2026
+method051,Model alignment,Direct preference optimization,Findings of ACL 2025
+zhang2025stair,Model alignment,Direct preference optimization,ICML 2025
+method078,Model alignment,Direct preference optimization,PMLR 267
+method079,Model alignment,Direct preference optimization,arXiv 2025
+method087,Model alignment,Direct preference optimization,arXiv 2025
+method119,Model alignment,Direct preference optimization,Findings of ACL 2026
+method122,Model alignment,Direct preference optimization,arXiv 2025
+method125,Model alignment,Direct preference optimization,Findings of EMNLP 2025
+method128,Model alignment,Direct preference optimization,Findings of EMNLP 2026
+method130,Model alignment,Direct preference optimization,arXiv 2025
+method136,Model alignment,Direct preference optimization,arXiv 2026
+method137,Model alignment,Direct preference optimization,arXiv 2026
+method138,Model alignment,Direct preference optimization,arXiv 2026
+zhang2026ipo,Model alignment,Direct preference optimization,ICLR 2026
+wang2026invariance,Model alignment,Reward learning and reinforcement learning,ICML 2026
+sun2026saver2,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+sun2026visor,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+method055,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+jia2026beyond,Model alignment,Reward learning and reinforcement learning,Findings of IJCNLP-AACL 2026
+method060,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+zhou2026sara,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+chen2026beacon,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+method064,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+zhang2025alphaalign,Model alignment,Reward learning and reinforcement learning,arXiv 2025
+method089,Model alignment,Reward learning and reinforcement learning,PMLR 306
+method091,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+method093,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+method100,Model alignment,Reward learning and reinforcement learning,EMNLP 2026
+method118,Model alignment,Reward learning and reinforcement learning,arXiv 2026
+method120,Model alignment,Reward learning and reinforcement learning,arXiv 2025
+method126,Model alignment,Reward learning and reinforcement learning,arXiv 2025
+li2026safesteer,Model alignment,On-policy distillation,EMNLP 2026
+fu2026opsa,Model alignment,On-policy distillation,arXiv 2026
+liu2026eopsa,Model alignment,On-policy distillation,arXiv 2026
+method065,Model alignment,On-policy distillation,arXiv 2026
+method116,Model alignment,On-policy distillation,arXiv 2026
+method117,Model alignment,On-policy distillation,arXiv 2026
+zou2024circuit_breakers,Model alignment,Representation and parameter interventions,NeurIPS 2024
+nspo2025,Model alignment,Representation and parameter interventions,ICLR 2026
+method070,Model alignment,Representation and parameter interventions,arXiv 2025
+method076,Model alignment,Representation and parameter interventions,ACL 2026
+method097,Model alignment,Representation and parameter interventions,ACL 2026
+method135,Model alignment,Representation and parameter interventions,arXiv 2026
+method139,Model alignment,Representation and parameter interventions,arXiv 2026
+method148,Model alignment,Representation and parameter interventions,PMLR 306
+yin2025refusal_cliff,Model alignment,Reasoning and safety tradeoffs,arXiv 2025
+huang2025safety_tax,Model alignment,Reasoning and safety tradeoffs,arXiv 2025
+zhang2026enhance_lrm,Model alignment,Reasoning and safety tradeoffs,ACL 2026
+method086,Model alignment,Reasoning and safety tradeoffs,arXiv 2025
+method090,Model alignment,Reasoning and safety tradeoffs,arXiv 2026
+method092,Model alignment,Reasoning and safety tradeoffs,EMNLP 2026
+method149,Model alignment,Reasoning and safety tradeoffs,PMLR 306
+chen2025struq,Agent policies,Instruction priority and tool permissions,USENIX Security 2025
+chen2025secalign,Agent policies,Instruction priority and tool permissions,ACM CCS 2025
+chen2025meta_secalign,Agent policies,Instruction priority and tool permissions,arXiv 2025
+method011,Agent policies,Instruction priority and tool permissions,arXiv 2026
+method039,Agent policies,Instruction priority and tool permissions,arXiv 2026
+method045,Agent policies,Instruction priority and tool permissions,Findings of EMNLP 2026
+method144,Agent policies,Instruction priority and tool permissions,arXiv 2025
+zhang2025agentalign,Agent policies,Risk simulation and self-correction,arXiv 2025
+zhou2026sim,Agent policies,Risk simulation and self-correction,ACL 2026
+method030,Agent policies,Risk simulation and self-correction,arXiv 2025
+method036,Agent policies,Risk simulation and self-correction,arXiv 2026
+method050,Agent policies,Risk simulation and self-correction,ACL 2026
+agarwal2026mosaic,Agent policies,Rewards for multi-step behavior,ICML 2026
+loye2026rubas,Agent policies,Rewards for multi-step behavior,arXiv 2026
+yin2026fate,Agent policies,Rewards for multi-step behavior,arXiv 2026
+sha2025agentrl,Agent policies,Rewards for multi-step behavior,arXiv 2025
+method032,Agent policies,Rewards for multi-step behavior,arXiv 2025
+inan2023llamaguard,Runtime safeguards,Response and reasoning monitors,arXiv 2023
+han2024wildguard,Runtime safeguards,Response and reasoning monitors,NeurIPS D&B 2024
+liu2025guardreasoner,Runtime safeguards,Response and reasoning monitors,arXiv 2025
+method080,Runtime safeguards,Response and reasoning monitors,arXiv 2025
+method081,Runtime safeguards,Response and reasoning monitors,arXiv 2025
+method095,Runtime safeguards,Response and reasoning monitors,EMNLP 2026
+method112,Runtime safeguards,Response and reasoning monitors,Findings of ACL 2026
+method113,Runtime safeguards,Response and reasoning monitors,arXiv 2026
+method114,Runtime safeguards,Response and reasoning monitors,ACL 2026
+method115,Runtime safeguards,Response and reasoning monitors,ICLR 2025
+debenedetti2025camel,Runtime safeguards,Tool access and information flow,arXiv 2025
+yang2026agentboundary,Runtime safeguards,Tool access and information flow,arXiv 2026
+method001,Runtime safeguards,Tool access and information flow,Findings of EMNLP 2026
+method006,Runtime safeguards,Tool access and information flow,arXiv 2026
+method015,Runtime safeguards,Tool access and information flow,arXiv 2026
+costa2025fides,Runtime safeguards,Tool access and information flow,arXiv 2025
+wang2026safemcp,Runtime safeguards,Tool access and information flow,ACL 2026
+method024,Runtime safeguards,Tool access and information flow,arXiv 2026
+method027,Runtime safeguards,Tool access and information flow,Findings of AACL 2026
+method028,Runtime safeguards,Tool access and information flow,arXiv 2025
+method034,Runtime safeguards,Tool access and information flow,ACL 2026
+method042,Runtime safeguards,Tool access and information flow,arXiv 2026
+method043,Runtime safeguards,Tool access and information flow,arXiv 2026
+xiang2025guardagent,Runtime safeguards,Action review and escalation,ICML 2025
+chen2025shieldagent,Runtime safeguards,Action review and escalation,ICML 2025
+method002,Runtime safeguards,Action review and escalation,Findings of ACL 2025
+jiang2026thought,Runtime safeguards,Action review and escalation,ICML 2026
+method004,Runtime safeguards,Action review and escalation,arXiv 2025
+chen2026sentry,Runtime safeguards,Action review and escalation,EMNLP 2026
+method026,Runtime safeguards,Action review and escalation,Findings of ACL 2026
+method029,Runtime safeguards,Action review and escalation,arXiv 2025
+method031,Runtime safeguards,Action review and escalation,arXiv 2025
+method033,Runtime safeguards,Action review and escalation,arXiv 2025
+method037,Runtime safeguards,Action review and escalation,PMLR 306
+method038,Runtime safeguards,Action review and escalation,arXiv 2026
+method044,Runtime safeguards,Action review and escalation,arXiv 2026
+method049,Runtime safeguards,Action review and escalation,PMLR 306
+liu2026agentdog2,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+method007,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+method008,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+method012,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+method013,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+method025,Runtime safeguards,Trajectory oversight and recovery,EMNLP 2026
+method035,Runtime safeguards,Trajectory oversight and recovery,PMLR 306
+method041,Runtime safeguards,Trajectory oversight and recovery,arXiv 2026
+qu2026she,Runtime safeguards,Joint policy and guard design,arXiv 2026
+reasalign2026,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method009,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method010,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method014,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method020,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method040,Runtime safeguards,Joint policy and guard design,arXiv 2026
+method046,Runtime safeguards,Joint policy and guard design,arXiv 2025
+method047,Runtime safeguards,Joint policy and guard design,PMLR 306
+method048,Runtime safeguards,Joint policy and guard design,EMNLP 2026
+huang2024vaccine,Safety retention,Robustness to subsequent fine-tuning,NeurIPS 2024
+rosati2024repnoise,Safety retention,Robustness to subsequent fine-tuning,NeurIPS 2024
+tamirisa2025tar,Safety retention,Robustness to subsequent fine-tuning,ICLR 2025
+huang2025booster,Safety retention,Robustness to subsequent fine-tuning,ICLR 2025
+liu2025tvaccine,Safety retention,Robustness to subsequent fine-tuning,arXiv 2024
+he2026pearl,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+method121,Safety retention,Robustness to subsequent fine-tuning,arXiv 2025
+method123,Safety retention,Robustness to subsequent fine-tuning,arXiv 2025
+method124,Safety retention,Robustness to subsequent fine-tuning,arXiv 2025
+method127,Safety retention,Robustness to subsequent fine-tuning,ACL 2026
+method133,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+method134,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+method140,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+method141,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+method142,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+sabbaghi2026frpo,Safety retention,Robustness to subsequent fine-tuning,arXiv 2026
+qi2024finetuning_compromises,Safety retention,Safety during task adaptation,ICLR 2024
+sun2026spopd,Safety retention,Safety during task adaptation,arXiv 2026
+baker2025monitoring,Safety retention,Safety during task adaptation,arXiv 2025
+method061,Safety retention,Safety during task adaptation,arXiv 2026
+method101,Safety retention,Safety during task adaptation,Findings of EMNLP 2025
+method102,Safety retention,Safety during task adaptation,Findings of ACL 2026
+li2025salora,Safety retention,Safety during task adaptation,arXiv 2025
+method104,Safety retention,Safety during task adaptation,arXiv 2025
+method105,Safety retention,Safety during task adaptation,EMNLP 2025
+fang2026grsap,Safety retention,Safety during task adaptation,EMNLP 2026
+method107,Safety retention,Safety during task adaptation,arXiv 2026
+method108,Safety retention,Safety during task adaptation,arXiv 2026
+method109,Safety retention,Safety during task adaptation,PMLR 306
+method110,Safety retention,Safety during task adaptation,arXiv 2026
+method111,Safety retention,Safety during task adaptation,arXiv 2026
+peng2025dss,Safety retention,Safety during task adaptation,arXiv 2025
+lu2025delta,Safety retention,Safety during task adaptation,ICML 2025
+method132,Safety retention,Safety during task adaptation,arXiv 2025

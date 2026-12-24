@@ -1,0 +1,29 @@
+short_label,family,unit,count,condition,locator,track
+DGR,SFT,examples,600,Rewrite ablation,p. 6,0
+AdvChain,SFT,examples,1000,Correction training,p. 6,1
+UnsafeChain,SFT,examples,13604,Training split,Table 2,0
+SafeChain,SFT,examples,40000,Supervised pairs,p. 7,1
+GuardReasoner,SFT,examples,127000,Reasoning supervision,p. 1,0
+Safety Sentry,SFT,examples,7767,Step records,p. 5,1
+InstructGPT (RLHF),SFT,prompts,13000,Demonstrations,p. 7,2
+ThinkSafe,SFT,examples,35266,"SafeChain after filtering, R1-Distill-1.5B (15592 harmful + 19674 benign prompts)","p. 20, Figs. 9-10 and p. 21, Table 4",2
+ThinkSafe,SFT,examples,39808,"SafeChain after filtering, Qwen3-8B (17860 harmful + 21948 benign prompts)","p. 20, Figs. 9-10 and p. 21, Table 4",2
+DOG-DPO,Preference,pairs,10000,Subset budget,p. 6,0
+DOG-DPO,Preference,pairs,30000,Main budget,p. 6,0
+CoSAlign,Preference,pairs,122000,Preference pool,p. 7,0
+Risk-aware DPO,Preference,prompts,12000,HH-RLHF prompts,p. 7,1
+BSO,Preference,pairs,27000,Approx. training entries,p. 7,2
+SAVeR2,RL,examples,1000,DS-1.5B,"pp. 4-5, 7, 17",0
+SAVeR2,RL,examples,2000,DS-7B,"pp. 4-5, 7, 17",0
+SAVeR2,RL,examples,3000,DS-14B,"pp. 4-5, 7, 17",0
+SAVeR2,RL,examples,15000,R1-671B,"pp. 4-5, 7, 17",0
+RUBAS,RL,examples,2353,Training instances,p. 4,1
+InstructGPT (RLHF),RL,prompts,31000,PPO,p. 7,1
+DeShortcut-Align,RL,prompts,510,14B,"pp. 16, 19",2
+DeShortcut-Align,RL,prompts,620,4B and 7B,"pp. 16, 19",2
+SafeSteer,Distillation,prompts,100,PKU-SafeRLHF unsafe instructions,p. 5,0
+PolicyAlign,Distillation,examples,500,Size ablation,p. 9,1
+PolicyAlign,Distillation,examples,1000,Size ablation,p. 9,1
+PolicyAlign,Distillation,examples,2000,Size ablation,p. 9,1
+EOPSA,Distillation,prompts,5000,"Approximate SafeChain subset size supplied by authors, excluding repeated rollout exposures","Author estimate for count. Subset on p. 6, rollout budget on pp. 9 and 21",2
+OPSA,Distillation,prompts,40000,Full SafeChain prompt set for main results,"p. 18, Data (Table 1 setting)",2

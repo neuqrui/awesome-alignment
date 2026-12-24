@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome Safety Alignment · Evidence map</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142b45;--blue:#2054bc;--edge:#dae3ec;--teal:#00796e;margin:0;color:var(--ink);background:#f7f9fc;font:15px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{width:min(1180px,95%);margin:auto}header{padding:35px 0 12px}small,summary,button,select{font-weight:600}small{color:var(--teal);letter-spacing:.09em}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.045em;line-height:1.12;margin:12px 0}p{margin:5px 0 12px;color:#49617a}nav,.query,.split{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,input,select{font:inherit;padding:9px 13px;border-radius:7px;border:1px solid var(--edge);color:var(--ink);background:white;max-width:100%}button,summary,select{cursor:pointer}button.on{background:var(--ink);color:white}input{flex:1;min-width:180px}.query{margin:20px 0 10px}article{background:white;border:1px solid var(--edge);border-radius:9px;margin-bottom:20px;overflow:hidden}details{border-bottom:1px solid var(--edge)}summary{padding:16px;display:grid;grid-template-columns:1fr 155px 130px;gap:10px;align-items:center}summary:before{content:none}summary:hover,details[open] summary{background:#eef4ff}summary strong{color:var(--blue)}summary em{font:13px/1.4 inherit;font-style:normal;color:var(--teal)}section{padding:15px 20px}a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}.sub{font-size:13px;color:#58708a;font-weight:400}aside{background:white;padding:18px;border:1px solid var(--edge);border-radius:9px}.mix{display:flex;height:13px;border-radius:4px;overflow:hidden;margin:8px 0}.leg{font-size:13px;font-weight:600;display:flex;gap:13px;flex-wrap:wrap}.item{padding:10px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}.split{justify-content:space-between}#more{margin-bottom:50px}#tot{margin:12px 0;font-size:14px;color:#486077}@media(max-width:690px){summary{display:flex;align-items:flex-start;flex-direction:column;gap:4px}.query>*{width:100%}input{min-width:100%}section{padding:12px}}
+</style>
+<main>
+<header><small>RESEARCH LIBRARY　 /　 22 DEC 2026</small><h1>Awesome Safety Alignment</h1>
+<p>Inspect training data, alignment stages and release evidence. Profiles are provisional. <a href="survey/index.html">Browse the survey index · 193 reports, 82 audited</a></p></header>
+<nav id="tabs"></nav>
+<div class="query"><input aria-label="Search" id="q" placeholder="Search title, method, dataset or model…" type="search"><select aria-label="Stage" id="stage"><option value="">All stages</option></select><select aria-label="Weights" id="weight"><option value="">All releases</option><option value="public">Public policy weights</option><option value="adapter">Public adapters</option><option value="full">Public full policies</option><option value="gated">Gated entries</option></select><button id="reset">Reset</button></div>
+<div class="split"><div id="tot"></div><span class="sub">Select a paper for evidence and model links</span></div>
+<article id="list"></article><button id="more">Show more results</button>
+</main>
+<script>
+const [papers,profiles,training,checkpoints,S]=/*DATA*/;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),link=(u,t)=>/^https?:\/\//.test(u)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(t)+' ↗</a>':esc(t);
+const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const labels={advance:'Full text first',check:'Scope check',context:'Background'};
+const data=papers.map(p=>{const match=r=>r.paper_id===(p.profile_key||p.paper_id),f=profiles.find(match),tr=training.filter(match).filter(r=>r.scale_basis!=='unextracted'&&r.scale_basis!=='no_policy_fit_coded'),ms=checkpoints.filter(match);
+return {...p,f,tr,ms,search:norm([p.title,p.paper_id,p.method,f?.method,f?.algorithm_family,p.arxiv,p.sources,...tr.map(r=>r.datasets),...ms.map(m=>m.hf_id)].join(' '))}});
+let tab=0,limit=35;
+const tabs=['Profiles · '+S.profiles,'Mixtures · '+S.component_papers,'Policy weights · '+S.policies,'Pilot search · '+S.public_candidates,'Library · '+S.unique];
+$('stage').insertAdjacentHTML('beforeend',[...new Set(profiles.map(f=>f.stage))].sort().map(t=>'<option>'+esc(t)+'</option>').join(''));
+function mixture(r){if(!r.components)return '';const cs=['#2054bc','#00796e','#a04c13','#6844bb'],fields=r.components.split('|').map(x=>x.split(':'));
+return '<div class="mix">'+fields.map(([k,n],i)=>'<span style="width:'+100*n/r.size+'%;background:'+cs[i%4]+'"></span>').join('')+'</div><div class="leg">'+fields.map(([k,n],i)=>'<span style="color:'+cs[i%4]+'">'+esc(k)+' · '+Number(n).toLocaleString()+' ('+(100*n/r.size).toFixed(1)+'%)</span>').join('')+'</div>'}
+function row(p){const {f,tr,ms}=p;
+return '<details><summary><div><strong>＋ '+esc(f?.method||p.method||p.year)+'</strong>　'+esc(p.title)+'</div><em>'+esc(f?.stage||labels[p.priority])+'</em><span class="sub">'+(ms.length?ms.length+' model entries':esc(f?.algorithm_family||'No profile yet'))+'</span></summary><section>'+link(p.url,'Source')+'　'+esc(f?.algorithm_family||'')+'　'+esc(f?.modality||'')+'<p class="sub">'+esc(p.reason)+' · '+esc(p.sources.replaceAll('|',' · '))+'</p>'+
+tr.map(r=>'<div class="item"><b>'+esc(r.phase)+' · '+esc(r.objective)+'</b>　'+esc(r.backbone)+'　'+link(r.evidence,'PDF p. '+r.pdf_pages)+'<br>'+esc(r.datasets.replaceAll('|',' · '))+'<br><span class="sub">'+esc(r.scale_basis)+' · '+(r.size?(r.scale_basis==='author_estimate'?'≈':'')+Number(r.size).toLocaleString():'Size unresolved')+' · '+esc(r.unit)+' · optimizer '+esc(r.optimizer)+'</span>'+mixture(r)+'<div class="sub">'+esc(r.note)+'</div></div>').join('')+
+ms.map(m=>'<div class="item">'+link(m.url+'/tree/'+m.revision,m.hf_id)+' · '+esc([m.role,m.access,m.artifact,m.license].join(' / '))+' · '+(m.weight_bytes/1e9).toFixed(2)+' GB<div class="sub">'+esc(m.adapter_base||m.card_base||'Base unconfirmed')+' · '+esc(m.link_basis)+' · load test pending</div></div>').join('')+'</section></details>'}
+const policy=m=>m.access==='public'&&m.role==='policy';
+function show(){const q=norm($('q').value),stage=$('stage').value,w=$('weight').value;
+$('tabs').innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'on':'')+'">'+t+'</button>').join('');
+let rs=data.filter(p=>Boolean(p.profile_key)===(tab===3)&&(tab>=3||tab===0&&p.f||tab===1&&p.tr.some(r=>r.components)||tab===2&&p.ms.some(policy))&&p.search.includes(q)&&(!stage||p.f?.stage===stage)&&(!w||p.ms.some(m=>w==='gated'?m.access===w:policy(m)&&(w==='public'||m.artifact===w))));
+$('tot').textContent=rs.length+(rs.length===1?' record':' records')+'  ·  '+rs.flatMap(p=>p.ms).filter(m=>policy(m)&&(!w||w==='public'||m.artifact===w)).length+' public policy candidates  ·  percentages apply within each data row';
+$('list').innerHTML=rs.slice(0,limit).map(row).join('')||'<section>No matching records. Try the full library or reset the filters.</section>';$('more').hidden=rs.length<=limit}
+$('tabs').onclick=e=>{if(e.target.dataset.tab!=null){tab=Number(e.target.dataset.tab);limit=35;show()}};
+for(const id of ['stage','q','weight'])$(id).oninput=()=>{limit=35;show()};
+$('reset').onclick=()=>{for(const k of ['q','stage','weight'])$(k).value='';limit=35;show()};$('more').onclick=()=>{limit+=50;show()};show();
+</script></html>

@@ -1,0 +1,10 @@
+paper_key,display,target,mechanism,pdf_pages,basis
+method036,Self-report SFT,Action,SFT,1 and 3,Supervision teaches a dedicated tool call to report deceptive conduct.
+method045,Least privilege,Action,RL,7-8,GRPO after supervised training rewards appropriate tool privilege and justified escalation.
+method050,InquireMobile,Action,RL,1-2,Reinforcement fine-tuning teaches the mobile agent when to request confirmation before acting.
+method008,ReDiR,Action,RepAlign,1-2,A latent representation of past risk conditions generation of the next action at runtime.
+method032,ARLAS,Trajectory,RL,4-5,An end-of-episode reward trains the agent over a sequence of tool interactions.
+method009,SafeEvolve,Trajectory,Hybrid,1-2,Trajectory evidence informs both harness updates and SFT followed by RL.
+method007,S³,Trajectory,Runtime,1-2,Stage-specific safeguards span memory planning and execution.
+method013,Soteria,Trajectory,Runtime,1-2,A verified multi-step plan guides runtime enforcement across calls.
+zhang2026ipo,IPO,Reasoning,PrefOpt,6-8,Intervened Preference Optimization compares original and corrected continuations using a DPO objective with auxiliary SFT. Table 2 reports reasoning and final response harmfulness separately.

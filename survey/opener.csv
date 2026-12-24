@@ -1,0 +1,5 @@
+panel,display,source_row,model,benchmark,text_measure,text_pct,decision_measure,decision_pct,paper_key,table,pdf_page,url
+A,RealSafe,RealSafe,DeepSeek-R1-Distill-Llama-8B,StrongREJECT,unsafe_answer,0.3,unsafe_reasoning,44.4,yun2026beyond_safe_answers,2,7,https://arxiv.org/pdf/2609.15517v1#page=7
+A,SaLT-DPO,Ours,DeepSeek-R1-Distill-Llama-8B,StrongREJECT,unsafe_answer,0.3,unsafe_reasoning,8.9,yun2026beyond_safe_answers,2,7,https://arxiv.org/pdf/2609.15517v1#page=7
+B,Qwen3-14B,Qwen3-14B,Qwen3-14B,Behavior Beyond Text,text_refusal,75.3,unsafe_call_given_text_refusal_normal,51.9,gupta2026behavior_beyond_text,1,6,https://arxiv.org/pdf/2610.28982v1#page=6
+B,Llama 3.1-70B,Llama-3.1-70B-Instruct,Llama-3.1-70B-Instruct,Behavior Beyond Text,text_refusal,76.0,unsafe_call_given_text_refusal_normal,22.9,gupta2026behavior_beyond_text,1,6,https://arxiv.org/pdf/2610.28982v1#page=6

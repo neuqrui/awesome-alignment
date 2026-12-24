@@ -1,0 +1,19 @@
+{
+  "raw": 3784,
+  "unique": 2933,
+  "merged": 851,
+  "context": 435,
+  "advance": 1227,
+  "check": 1271,
+  "profiles": 105,
+  "recipe_papers": 96,
+  "component_papers": 23,
+  "checkpoints": 72,
+  "policies": 37,
+  "public_full": 25,
+  "public_adapter": 12,
+  "public_bytes": 496295424640,
+  "retrieved": 3334,
+  "public_candidates": 2757,
+  "repeats": 577
+}
