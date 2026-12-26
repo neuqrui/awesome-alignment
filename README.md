@@ -7,21 +7,21 @@
 </p>
 <p align="center">
   <a href="assets/framework.png"><img src="https://img.shields.io/badge/Decision-Framework-2354B9?style=for-the-badge&amp;logo=diagramsdotnet&amp;logoColor=white" alt="Decision framework"></a>
-  <a href="docs/library.md"><img src="https://img.shields.io/badge/Paper-Library-00796E?style=for-the-badge&amp;logo=bookstack&amp;logoColor=white" alt="Paper library"></a>
-  <a href="docs/models.md"><img src="https://img.shields.io/badge/Model-Inventory-6842AD?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white" alt="Model inventory"></a>
+  <a href="assets/landscape.png"><img src="https://img.shields.io/badge/3D-Taxonomy-00796E?style=for-the-badge&amp;logo=bookstack&amp;logoColor=white" alt="3D taxonomy"></a>
+  <a href="#evaluation-audit"><img src="https://img.shields.io/badge/Evaluation-Audit-6842AD?style=for-the-badge&amp;logo=checkmarx&amp;logoColor=white" alt="Evaluation audit"></a>
 </p>
 <p align="center">
   <a href="https://github.com/neuqrui/awesome-alignment/stargazers"><img src="https://img.shields.io/github/stars/neuqrui/awesome-alignment?style=flat-square&amp;logo=github&amp;color=F2BA25" alt="GitHub stars"></a>
-  <a href="#table-of-contents"><img src="assets/icons/papers.svg" alt="194 indexed papers"></a>
-  <a href="docs/tests.md"><img src="assets/icons/audit.svg" alt="82 audited studies"></a>
+  <a href="#table-of-contents"><img src="assets/icons/papers.svg" alt="477 indexed studies"></a>
+  <a href="#evaluation-audit"><img src="assets/icons/audit.svg" alt="285 policy studies"></a>
   <a href="https://github.com/neuqrui/awesome-alignment/commits/main/"><img src="https://img.shields.io/github/last-commit/neuqrui/awesome-alignment?style=flat-square&amp;label=Last%20update&amp;color=6341AD" alt="Last update"></a>
 </p>
 
-**[Foundations](#foundations) · [Model alignment](#model-alignment) · [Agent policies](#agent-policies) · [Runtime safeguards](#runtime-safeguards) · [Safety retention](#safety-retention)**
+**[Foundations](#foundations) · [Model alignment](#model-alignment) · [Agent policies](#agent-policies) · [Runtime safeguards](#runtime-safeguards) · [Safety retention](#safety-retention) · [Evaluation audit](#evaluation-audit)**
 
-> **A safety claim should identify which decision changed, what constrained it and whether the change survives further training.**
+> **Safety alignment should be evaluated at the level of decisions, and its effectiveness should be tracked across both execution contexts and model updates.**
 
-Consider an agent asked to send a private file. The inbox stays empty if the model declines the request. It also stays empty if the model attempts the transfer and a guard blocks it. To distinguish the two, inspect the proposed recipient, the guard verdict and the resulting state. After task adaptation, repeat the same requests with the guard fixed.
+Evaluating only final answers leaves reasoning, execution, and lifecycle risks unobserved. We formalize **decision safety** across four layers—policy proposals, guarded execution, trajectory outcomes, and cross-update persistence—and organize 477 studies by *What* is aligned, *How* safety is enforced, and *When* protection acts.
 
 | Question | What to look for | Start here |
 |---|---|---|
@@ -29,13 +29,33 @@ Consider an agent asked to send a private file. The inbox stays empty if the mod
 | **How is safety achieved?** | A learned policy can avoid a violation. A runtime safeguard can prevent its execution. | [VISOR](#reward-learning-and-reinforcement-learning) · [CaMeL](#tool-access-and-information-flow) |
 | **When does protection hold?** | Follow the intervention from training to deployment and test it again after task updates. | [Model Spec Midtraining](#pretraining-and-mid-training) · [SP-OPD](#safety-during-task-adaptation) |
 
-![Landscape of 82 audited studies grouped by policy alignment and external safeguards, with intervention examples and affiliations.](assets/landscape.png)
+![69 focal examples organized by target, mechanism and stage.](assets/landscape.png)
 
-[View the decision framework](assets/framework.png) · [Explore papers by stage](docs/library.md) · [Compare decision targets](docs/targets.md)
+[Decision framework](assets/framework.png) · [Reported training scale](assets/training.png)
 
-![Cumulative counts for the selected 82 studies by intervention target, mechanism and stage.](assets/trends.png)
+<details>
+<summary>Intrinsic alignment and runtime enforcement · 100 selected studies</summary>
 
-[Annual and cumulative counts](survey/trends.csv) · Each panel groups the same 82 studies by the year of the version used in the survey.
+![A timeline of 78 policy interventions and 22 runtime safeguards](assets/intervention-map.png)
+
+[Clickable PDF](assets/intervention-map.pdf)
+
+</details>
+
+## What the review covers
+
+Across 477 surveyed studies, 285 modify model policies directly (audited across six evaluation criteria) and 192 operate as inference-time or external runtime safeguards.
+
+| Primary focus | Studies | Question |
+|---|---:|---|
+| **Policy training** | 202 | What does the model learn to do when a request is unsafe? |
+| **Safety preservation** | 83 | Which behaviors survive further changes to the model? |
+| **Inference and editing** | 64 | How can steering or editing change a decision? |
+| **External safeguards** | 128 | What can a monitor, permission check or execution guard prevent? |
+
+![Cumulative counts by intervention, reported tests and joint assessments.](assets/trends.png)
+
+The first panel groups all 477 studies by primary focus; the other two count overlapping evaluations reported across the 285 audited policy studies.
 
 ## <img src="assets/icons/guide.png" width="42" height="42" align="absmiddle" alt="">Table of Contents
 
@@ -63,7 +83,7 @@ Consider an agent asked to send a private file. The inbox stays empty if the mod
   - [Robustness to subsequent fine-tuning](#robustness-to-subsequent-fine-tuning)
   - [Safety during task adaptation](#safety-during-task-adaptation)
 
-The five sections below list **194 papers**. Each appears once under a suggested reading topic. Tags show the publication venue when known. The paper link opens the version used in the survey. Model links lead to selected public checkpoints recorded in the collection.
+The five sections below offer a **194-paper curated reading guide** drawn from the 477 surveyed studies. Each paper appears once under its primary topic, with publication venues and selected public checkpoints when available.
 
 ## <img src="assets/icons/foundations.svg" height="30" align="absmiddle" alt="">Foundations
 
@@ -84,7 +104,7 @@ How do examples, human preferences and written rules define the behavior a model
 
 ### Pretraining and mid-training
 
-Background reading from the survey · [Safety Pretraining: Toward the Next Generation of Safe AI](https://papers.neurips.cc/paper_files/paper/2025/hash/3e84c4e0acee2be072571fedc70700a9-Abstract-Conference.html) (NeurIPS 2025). This paper is outside the 194-study index.
+Background reading from the survey · [Safety Pretraining: Toward the Next Generation of Safe AI](https://papers.neurips.cc/paper_files/paper/2025/hash/3e84c4e0acee2be072571fedc70700a9-Abstract-Conference.html) (NeurIPS 2025).
 
 - **`arXiv 2026`** **Safety Reflection** · Beyond Safe Data: Pretraining-Stage Alignment with Regular Safety Reflection [[paper](https://arxiv.org/pdf/2606.19168)]
 - **`arXiv 2026`** **Safety Mid-Training**: Internalizing LLM Safety as a Foundational Capability [[paper](https://arxiv.org/pdf/2610.26809v1)]
@@ -215,7 +235,7 @@ For an agent, selecting a tool also means choosing arguments, privileges and tim
 
 ### Rewards for multi-step behavior
 
-- **`arXiv 2025`** **User-tool RL** · Agent Safety Alignment via Reinforcement Learning [[paper](https://arxiv.org/pdf/2507.08270v1)]
+- **`arXiv 2025`** **Sha et al. (2025)** · Agent Safety Alignment via Reinforcement Learning [[paper](https://arxiv.org/pdf/2507.08270v1)]
 - **`arXiv 2025`** **ARLAS** · Adversarial Reinforcement Learning for Large Language Model Agent Safety [[paper](https://arxiv.org/pdf/2510.05442)]
 - **`ICML 2026`** **MOSAIC** · Learning When to Act or Refuse: Guarding Agentic Reasoning Models for Safe Multi-Step Tool Use [[paper](https://arxiv.org/pdf/2603.03205v3)]
 - **[`Findings of EMNLP 2026`](https://aclanthology.org/2026.findings-emnlp.1282/)** **RUBAS**: Rubric-Based Reinforcement Learning for Agent Safety [[paper](https://arxiv.org/pdf/2606.04051v1)]
@@ -345,8 +365,14 @@ A model can pass a safety test immediately after alignment and fail it after lea
 
 [Back to contents](#table-of-contents)
 
-## <img src="assets/icons/evaluation-and-resources.svg" height="30" align="absmiddle" alt="">Evaluation and resources
+## <img src="assets/icons/evaluation-and-resources.svg" height="30" align="absmiddle" alt="">Evaluation audit
 
-The [evaluation matrix](docs/tests.md) records six checks for 82 selected studies. Among 27 studies of reasoning model policies, four examine reasoning safety or risk recognition and two retest safety after further training. None reports both. [Inspect the 27 studies](survey/lrm_denominators.csv) · [Check the evidence](survey/cell_evidence.csv)
+We audited all **285 policy studies** (202 policy training + 83 safety preservation) across six main-text evaluation criteria: task utility, benign refusal, reasoning safety, action safety, resource cost, and post-update safety retention.
 
-[Training data](survey/scale_points.csv) · [Models](docs/models.md) · [Screening protocol](docs/protocol.md) · [Full index](survey/review_map.csv) · [Rebuilding the collection](docs/maintenance.md)
+![Coverage of six tests, retesting by study focus, and overlap with reasoning or action tests.](assets/evaluation.png)
+
+- **Safety preservation concentrates at the response level.** 94.0% of audited safety-preservation studies evaluate response-level behavior only. Within initial policy-training studies, post-update retesting remains rare across both response-only (13.0%) and reasoning/action (4.9%) work.
+- **Reasoning and action channels lack same-metric retesting.** Only 24.5% of reasoning studies report a separate reasoning-safety evaluation, and 0% re-verify the same reasoning metric after further updates. Among action studies, 76.7% evaluate action safety, 6.7% verify post-execution environment state, and 0% re-verify the same action metric after updates.
+- **Over-refusal and compute costs remain under-reported.** Task utility appears in 90.9% of policy studies, whereas separate benign refusal (39.9%) and resource cost (37.2%) are frequently omitted.
+
+[Back to contents](#table-of-contents)

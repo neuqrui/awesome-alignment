@@ -1,7 +1,1 @@
-.cache/
 .DS_Store
-__pycache__/
-review/*.csv
-*.safetensors
-*.bin
-*.pdf

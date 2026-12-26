@@ -1,2 +1,0 @@
-paper_id,paper_key,route,source,pdf_sha256,locator,decision,note
-ax2509.24393,zhang2026ipo,targeted proceedings check,https://proceedings.iclr.cc/paper_files/paper/2026/file/57aabe6fa43e111fb827256c574611ee-Paper-Conference.pdf,c9bc48f34c0a6ec78847c70950593e458dad35aeb7886c81e2acbb40ef5f8620,"ICLR 2026 pp. 6-8, Table 2",index_only,Source export lacked an abstract. The authors include a second benign DPO stage in their alignment recipe. Separate reasoning and answer scores do not establish retention after a subsequent adaptation.
